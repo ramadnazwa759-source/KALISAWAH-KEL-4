@@ -368,52 +368,12 @@
         </div>
     </div>
 
-    <div class="menu-item parent-toggle">
-            <i class="fa-solid fa-box"></i> Asset Management
-            <i class="fa-solid fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
+    <a href="https://came-katrina-diet-massive.trycloudflare.com"
+    target="_blank"
+    class="menu-item">
+        <i class="fa-solid fa-box"></i> Asset Management
+    </a>
 
-    {{-- <!-- TRANSAKSI -->
-    <div class="menu-group">
-        <div class="menu-item parent-toggle">
-            <i class="fa-solid fa-calendar-check"></i> Transaksi
-            <i class="fa-solid fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="submenu">
-            <a href="{{ route('admin.booking-admin.index') }}" class="menu-item" style="padding-left:50px;">Booking</a>
-            <a href="{{ route('admin.pembayaran.index') }}" class="menu-item" style="padding-left:50px;">Pembayaran</a>
-        </div>
-    </div> --}}
-
-    {{-- <!-- OPERASIONAL -->
-    <div class="menu-group">
-        <div class="menu-item parent-toggle">
-            <i class="fa-solid fa-gears"></i> Inventaris
-            <i class="fa-solid fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="submenu">
-            <a href="{{ route('admin.kategori-inventaris.index') }}" class="menu-item" style="padding-left:50px;">Kategori Inventaris</a>
-            <a href="{{ route('admin.subkategori-inventaris.index') }}" class="menu-item" style="padding-left:50px;">Subkategori Inventaris</a>
-            <a href="{{ route('admin.jenis-inventaris.index') }}" class="menu-item" style="padding-left:50px;">Jenis Inventaris</a>
-            <a href="{{ route('admin.lokasi-penyimpanan.index') }}" class="menu-item" style="padding-left:50px;">Lokasi Penyimpanan</a>
-            <a href="{{ route('admin.inventaris-perunit.index') }}" class="menu-item" style="padding-left:50px;">Data Inventaris</a>
-        </div>
-    </div> --}}
-
-    {{-- <!-- KEUANGAN -->
-    <!-- KEUANGAN -->
-    <div class="menu-group">
-    <div class="menu-item parent-toggle">
-        <i class="fa-solid fa-wallet"></i> Keuangan
-        <i class="fa-solid fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-    </div> --}}
-
-    {{-- <div class="submenu">
-        <a href="{{ route('admin.pemasukan.index') }}" class="menu-item" style="padding-left:50px;"> Pemasukan </a>
-        <a href="{{ route('admin.kategori-pengeluaran.index') }}" class="menu-item" style="padding-left:50px;"> Kategori Pengeluaran</a>
-        <a href="{{ route('admin.pengeluaran.index') }}" class="menu-item" style="padding-left:50px;"> Pengeluaran</a>
-    </div>
-    </div> --}}
 
     <div style="margin-bottom: 30px;"></div> <!-- Spacer bawah -->
 </div>

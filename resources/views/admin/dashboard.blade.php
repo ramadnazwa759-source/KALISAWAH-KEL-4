@@ -89,50 +89,68 @@
 @endpush
 
 @section('content')
-    <h1 class="page-title">Dashboard Admin</h1>
-    <p class="dash-subtitle">Ringkasan pengelolaan wisata Kalisawah Adventure</p>
 
-    {{-- Banner sambutan --}}
-    <section class="hero">
-        <div class="hero-body">
-            <span class="hero-badge">TENTANG SISTEM</span>
-            <h2>Selamat Datang Admin</h2>
-            <p>
-                Sistem pengelolaan wisata Kalisawah Adventure untuk mengelola
-                paket wisata, fasilitas, dan barang camping.
-            </p>
-        </div>
-        <div class="hero-icon">
-            <i class="fa-solid fa-mountain-sun"></i>
-        </div>
-    </section>
+    {{-- DASHBOARD UTAMA --}}
+    <div id="dashboard-content">
+        <h1 class="page-title">Dashboard Admin</h1>
+        <p class="dash-subtitle">Ringkasan pengelolaan wisata Kalisawah Adventure</p>
 
-    {{-- Akses cepat --}}
-    <section class="quick-grid">
+        {{-- Banner sambutan --}}
+        <section class="hero">
+            <div class="hero-body">
+                <span class="hero-badge">TENTANG SISTEM</span>
+                <h2>Selamat Datang Admin</h2>
+                <p>
+                    Sistem pengelolaan wisata Kalisawah Adventure untuk mengelola
+                    paket wisata, fasilitas, dan barang camping.
+                </p>
+            </div>
+            <div class="hero-icon">
+                <i class="fa-solid fa-mountain-sun"></i>
+            </div>
+        </section>
 
-        <a href="#" class="quick-card"> {{-- route('admin.paket.index') --}}
-            <div class="quick-icon ic-amber"><i class="fa-solid fa-map-location-dot"></i></div>
-            <h3>Paket Wisata</h3>
-            <p>Atur paket, harga, dan deskripsi destinasi.</p>
-        </a>
+        {{-- Akses cepat --}}
+        <section class="quick-grid">
+            <a href="#" class="quick-card">
+                <div class="quick-icon ic-amber"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3>Paket Wisata</h3>
+                <p>Atur paket, harga, dan deskripsi destinasi.</p>
+            </a>
 
-        <a href="#" class="quick-card"> {{-- route('admin.fasilitas.index') --}}
-            <div class="quick-icon ic-green"><i class="fa-solid fa-house-flag"></i></div>
-            <h3>Fasilitas</h3>
-            <p>Pantau fasilitas yang tersedia di lokasi wisata.</p>
-        </a>
+            <a href="#" class="quick-card">
+                <div class="quick-icon ic-green"><i class="fa-solid fa-house-flag"></i></div>
+                <h3>Fasilitas</h3>
+                <p>Pantau fasilitas yang tersedia di lokasi wisata.</p>
+            </a>
 
-        <a href="#" class="quick-card"> {{-- route('admin.camping.index') --}}
-            <div class="quick-icon ic-purple"><i class="fa-solid fa-campground"></i></div>
-            <h3>Barang Camping</h3>
-            <p>Kelola stok dan penyewaan perlengkapan camping.</p>
-        </a>
-    </section>
+            <a href="#" class="quick-card">
+                <div class="quick-icon ic-purple"><i class="fa-solid fa-campground"></i></div>
+                <h3>Barang Camping</h3>
+                <p>Kelola stok dan penyewaan perlengkapan camping.</p>
+            </a>
+        </section>
+    </div>
+
+    {{-- WEBSITE ASSET MANAGEMENT --}}
+    <div id="asset-content" style="display:none; width:100%;">
+        <iframe
+            src="https://came-katrina-diet-massive.trycloudflare.com"
+            style="width:100%; height:85vh; border:none;">
+        </iframe>
+
 @endsection
 
 @push('scripts')
 <script>
-    /* Script lama yang cek localStorage dihapus total agar tidak menendang
-       user balik ke login. Keamanan dijaga oleh Middleware 'auth' di web.php */
+    function showAsset() {
+        document.getElementById('dashboard-content').style.display = 'none';
+        document.getElementById('asset-content').style.display = 'block';
+    }
+
+    function showDashboard() {
+        document.getElementById('dashboard-content').style.display = 'block';
+        document.getElementById('asset-content').style.display = 'none';
+    }
 </script>
 @endpush
