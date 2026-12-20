@@ -10,11 +10,15 @@ class PemilikMiddleware
     public function handle(Request $request, Closure $next)
     {
         if (!$request->user()) {
-            abort(401, 'Unauthenticated.');
+            return response()->json([
+                'message' => 'Unauthenticated.'
+            ], 401);
         }
 
         if ($request->user()->role !== 'pemilik') {
-            abort(403, 'Akses hanya untuk pemilik.');
+            return response()->json([
+                'message' => 'Akses hanya untuk pemilik.'
+            ], 403);
         }
 
         return $next($request);
