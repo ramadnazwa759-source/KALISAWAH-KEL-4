@@ -1,4 +1,4 @@
-<!-- <?php
+<?php
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 // Controller Imports
 use App\Http\Controllers\API\Admin\DashboardController;
 use App\Http\Controllers\API\Kelola_landingpage\ProfilWisataController;
-use App\Http\Controllers\API\Kelola_landingpage\paket\{KategoriPaketController, PaketwisataController, PaketFasilitasController};
-use App\Http\Controllers\API\Inventaris\{KategoriInventarisController, SubKategoriInventarisController, JenisInventarisController, LokasiPenyimpananController, InventarisPerUnitController};
+use App\Http\Controllers\API\Kelola_landingpage\paket\{KategoriPaketController, PaketWisataController, PaketFasilitasController};
+use App\Http\Controllers\API\Inventaris\{KategoriInventarisController, SubkategoriInventarisController, JenisInventarisController, LokasiPenyimpananController, InventarisPerUnitController};
 use App\Http\Controllers\API\Kelola_fasilitas\{KategoriFasilitasController, FasilitasController};
 use App\Http\Controllers\API\Kelola_booking\AdminBookingController;
 use App\Http\Controllers\API\Pembayaran\PembayaranAdminController;
@@ -94,8 +94,8 @@ Route::prefix('booking')->as('pengunjung.booking.')->group(function () {
     Route::post('/{id}/update-payment', [PengunjungBookingController::class, 'updatePaymentMethod'])->name('update-payment');
     Route::get('/{id}/success', [PengunjungBookingController::class, 'showSuccess'])->name('booking-success');
 
-    // ✅ PERBAIKAN 1: Menghapus kata '/booking' ganda, menggunakan PengunjungBookingController yang benar
-    Route::post('/{id}/upload-bukti', [PengunjungBookingController::class, 'uploadBukti'])->name('upload-bukti');
+    // // ✅ PERBAIKAN 1: Menghapus kata '/booking' ganda, menggunakan PengunjungBookingController yang benar
+    // Route::post('/{id}/upload-bukti', [PengunjungBookingController::class, 'uploadBukti'])->name('upload-bukti');
 
     // Edit & Update
     Route::get('/{id}/edit', [PengunjungBookingController::class, 'edit'])->name('edit');
@@ -132,7 +132,7 @@ Route::post(
     [TrackingBookingController::class, 'tracking']
 )->name('cari.booking.proses');
 
-Route::post('/booking/{id}/upload-bukti', [TrackingBookingController::class, 'uploadBukti'])->name('booking.upload-bukti');
+// Route::post('/booking/{id}/upload-bukti', [TrackingBookingController::class, 'uploadBukti'])->name('booking.upload-bukti');
 
 Route::get('/clear-session', function () {
     session()->forget('temp_booking_data');

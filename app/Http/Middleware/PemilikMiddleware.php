@@ -10,7 +10,7 @@ class PemilikMiddleware
     public function handle(Request $request, Closure $next)
     {
         if (!$request->user()) {
-            return redirect('/admin/login');
+            abort(401, 'Unauthenticated.');
         }
 
         if ($request->user()->role !== 'pemilik') {

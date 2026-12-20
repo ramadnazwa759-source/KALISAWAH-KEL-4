@@ -1,3 +1,4 @@
+
 <?php
 
 namespace Database\Seeders;
@@ -11,13 +12,16 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'admin2@gmail.com'],
             [
-                'name' => 'Admin2',
-                'password' => Hash::make('kalisawahsonggon2'),
+                'email' => env('ADMIN_EMAIL', 'admin@example.com')
+            ],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make(
+                    env('ADMIN_PASSWORD', 'change-this-password')
+                ),
                 'role' => 'admin'
             ]
         );
-
     }
 }

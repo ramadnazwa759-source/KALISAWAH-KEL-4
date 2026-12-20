@@ -7,7 +7,6 @@ use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\API\Kelola_landingpage\ProfilWisataController;
 use App\Http\Controllers\API\Kelola_pengeluaran\KategoriPengeluaranController;
 use App\Http\Controllers\API\Kelola_pengeluaran\PengeluaranOperasionalController;
-use App\Http\Controllers\API\Kelola_landingpage\berita\BeritaController;
 use App\Http\Controllers\API\Kelola_landingpage\experience\ClientLogosController;
 use App\Http\Controllers\API\Kelola_landingpage\hero_section\LandingSettingsController;
 
@@ -83,7 +82,6 @@ use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
 
         // pengelolaan landing page (masih ngambang)
         Route::apiResource('profil-wisata', ProfilWisataController::class);
-        Route::apiResource('berita', BeritaController::class);
         Route::apiResource('client-logos', ClientLogosController::class);
         Route::apiResource('landing-settings', LandingSettingsController::class);
 
@@ -95,7 +93,6 @@ use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
         // pengelolaan fasilitas
         Route::apiResource('kategori-fasilitas', KategoriFasilitasController::class);
         Route::apiResource('fasilitas', FasilitasController::class);
-        Route::apiResource('paket-fasilitas', PaketFasilitasController::class);
 
         // pengelolaan inventaris
         Route::apiResource('kategori-inventaris', KategoriInventarisController::class);
