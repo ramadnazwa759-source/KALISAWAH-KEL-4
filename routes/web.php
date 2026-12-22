@@ -1,63 +1,90 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PaketWisataController;
-use App\Http\Controllers\FasilitasController;
-use App\Http\Controllers\KategoriPaketController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use App\Http\Controllers\DashboardController;
+// Kelola Landing Page - Paket
+use App\Http\Controllers\API\Kelola_landingpage\paket\KategoriPaketController;
+use App\Http\Controllers\API\Kelola_landingpage\paket\PaketwisataController;
+use App\Http\Controllers\API\Kelola_landingpage\paket\PaketFasilitasController;
+
+// Inventaris
+use App\Http\Controllers\API\Inventaris\KategoriInventarisController;
+use App\Http\Controllers\API\Inventaris\SubKategoriInventarisController;
+use App\Http\Controllers\API\Inventaris\JenisInventarisController;
+use App\Http\Controllers\API\Inventaris\LokasiPenyimpananController;
+use App\Http\Controllers\API\Inventaris\InventarisPerUnitController;
+
+// Kelola fasilitas
+use App\Http\Controllers\API\Kelola_fasilitas\KategoriFasilitasController;
+use App\Http\Controllers\API\Kelola_fasilitas\FasilitasController;
+
+// Kelola Booking
+use App\Http\Controllers\API\Kelola_booking\AdminBookingController;
+use App\Http\Controllers\API\Pembayaran\PembayaranAdminController;
+
+// Pengeluaran Operasional
+use App\Http\Controllers\API\Kelola_pengeluaran\KategoriPengeluaranController;
+use App\Http\Controllers\API\Kelola_pengeluaran\PengeluaranOperasionalController;
 
 
+Route::get('/admin/login', function () {
+    return view('auth.login');
+})->name('login');
 
-// PAKET WISATA 
+Route::post('/admin/login', function (Request $request) {
 
-// GET semua paket
-//Route::get('paket', [PaketWisataController::class, 'index']);
+    if (Auth::attempt($request->only('email', 'password'))) {
+        $request->session()->regenerate();
+        return redirect('/admin/dashboard');
+    }
 
-// GET detail paket
-//Route::get('paket/{id}', [PaketWisataController::class, 'show']);
+    return back()->with('error', 'Email atau password salah');
+});
 
-// POST tambah paket
-//Route::post('paket', [PaketWisataController::class, 'store']);
+// ... (Bagian login tetap sama)
 
-// PUT update paket
-//Route::put('paket/{id}', [PaketWisataController::class, 'update']);
+Route::prefix('admin')->middleware('auth')->as('admin.')->group(function () {
 
-// DELETE paket
-//Route::delete('paket/{id}', [PaketWisataController::class, 'destroy']);
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard'); // Menjadi admin.dashboard
 
+    Route::post('/logout', function (Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/admin/login');
+    })->name('logout'); // Menjadi admin.logout
 
-// KATEGORI PAKET
+    // Kategori Paket
+    Route::resource('kategori-paket', KategoriPaketController::class);
 
-// GET semua kategori
-//Route::get('kategori', [KategoriPaketController::class, 'index']);
+    // Paket Wisata
+    Route::resource('paket-wisata', PaketWisataController::class);
+    Route::resource('paket-fasilitas', PaketFasilitasController::class);
 
-// GET detail kategori
-//Route::get('kategori/{id}', [KategoriPaketController::class, 'show']);
+    // Inventaris
+    Route::resource('kategori-inventaris', KategoriInventarisController::class);
+    Route::resource('subkategori-inventaris', SubKategoriInventarisController::class);
+    Route::resource('jenis-inventaris', JenisInventarisController::class);
+    Route::resource('lokasi-penyimpanan', LokasiPenyimpananController::class);
+    Route::resource('inventaris-perunit', InventarisPerUnitController::class);
 
-// POST tambah kategori
-//Route::post('kategori', [KategoriPaketController::class, 'store']);
+    // Kelola fasilitas
+    Route::resource('kategori-fasilitas', KategoriFasilitasController::class);
+    Route::resource('fasilitas', FasilitasController::class);
 
-// PUT update kategori
-//Route::put('kategori/{id}', [KategoriPaketController::class, 'update']);
+    // Kelola Booking
+    // 1. Amankan rute URL 'admin/booking-admin/create' agar masuk ke method store()
+    Route::get('fasilitas-booking',[FasilitasController::class, 'fasilitasBooking']);
+    Route::get('/booking-admin/create', function () {return view('admin.kelola_booking.create');})->name('admin.booking-admin.create');
+    Route::resource('booking-admin', AdminBookingController::class);
 
-// DELETE kategori
-//Route::delete('kategori/{id}', [KategoriPaketController::class, 'destroy']);
+    // Pembayaran
+    Route::resource('pembayaran', PembayaranAdminController::class);
 
-
-// FASILITAS 
-
-// GET semua fasilitas
-//Route::get('fasilitas', [FasilitasController::class, 'index']);
-
-// GET detail fasilitas
-//Route::get('fasilitas/{id}', [FasilitasController::class, 'show']);
-
-// POST tambah fasilitas
-//Route::post('fasilitas', [FasilitasController::class, 'store']);
-
-// PUT update fasilitas
-//Route::put('fasilitas/{id}', [FasilitasController::class, 'update']);
-
-// DELETE fasilitas
-//Route::delete('fasilitas/{id}', [FasilitasController::class, 'destroy']);
-
-//Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // Pengeluaran Operasional
+    Route::resource('kategori-pengeluaran', KategoriPengeluaranController::class);
+    Route::resource('pengeluaran', PengeluaranOperasionalController::class);
+});

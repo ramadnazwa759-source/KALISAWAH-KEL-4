@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaketWisata extends Model
 {
-    public $timestamps = false; 
+    public $timestamps = false;
     protected $table = 'paket_wisata';
 
     protected $fillable = [
@@ -31,7 +31,7 @@ class PaketWisata extends Model
 
     public function fasilitas()
     {
-        return $this->belongsToMany(Fasilitas::class, 'paket_fasilitas', 'id_paket', 'id_fasilitas')
+        return $this->belongsToMany(Fasilitas::class, 'paket_fasilitas', 'paket_wisata_id', 'id_fasilitas')
                     ->withPivot('jumlah', 'keterangan');
     }
 }

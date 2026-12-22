@@ -1,56 +1,115 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\KategoriPaketController;
-use App\Http\Controllers\API\PaketWisataController;
+use App\Http\Controllers\API\Auth\AuthController;
+
 use App\Http\Controllers\API\ProfilWisataController;
-use App\Http\Controllers\API\FasilitasController;
-use App\Http\Controllers\API\PaketFasilitasController;
-use App\Http\Controllers\API\KategoriPengeluaranController;
-use App\Http\Controllers\API\PengeluaranOperasionalController;
-use App\Http\Controllers\API\BookingFasilitasController;
-use App\Http\Controllers\API\BeritaController;
-use App\Http\Controllers\API\ClientLogosController;
-use App\Http\Controllers\API\LandingSettingsController ;
+use App\Http\Controllers\API\Kelola_pengeluaran\KategoriPengeluaranController;
+use App\Http\Controllers\API\Kelola_pengeluaran\PengeluaranOperasionalController;
+use App\Http\Controllers\API\Kelola_landingpage\berita\BeritaController;
+use App\Http\Controllers\API\Kelola_landingpage\experience\ClientLogosController;
+use App\Http\Controllers\API\Kelola_landingpage\hero_section\LandingSettingsController;
 use App\Http\Controllers\API\TestimoniController;
 use App\Http\Controllers\Api\DashboardController;
 
-// CRUD Kategori Paket
-Route::apiResource('kategori-paket', KategoriPaketController::class);
 
-// CRUD Paket Wisata
-Route::apiResource('paket-wisata', PaketWisataController::class);
+use App\Http\Controllers\API\Kelola_landingpage\paket\KategoriPaketController;
+use App\Http\Controllers\API\Kelola_landingpage\paket\PaketWisataController;
+use App\Http\Controllers\API\Kelola_landingpage\paket\PaketFasilitasController;
 
-//profil wisata
-Route::apiResource('profil-wisata', ProfilWisataController::class);
+use App\Http\Controllers\API\Inventaris\KategoriInventarisController;
+use App\Http\Controllers\API\Inventaris\SubkategoriInventarisController;
+use App\Http\Controllers\API\Inventaris\LokasiPenyimpananController;
+use App\Http\Controllers\API\Inventaris\JenisInventarisController;
+use App\Http\Controllers\API\Inventaris\InventarisPerUnitController;
 
-// CRUD Fasilitas
-Route::apiResource('fasilitas', FasilitasController::class);
+use App\Http\Controllers\API\Kelola_fasilitas\KategoriFasilitasController;
+use App\Http\Controllers\API\Kelola_fasilitas\FasilitasController;
 
-// CRUD Paket Fasilitas 
-Route::apiResource('paket-fasilitas', PaketFasilitasController::class);
+use App\Http\Controllers\API\Kelola_booking\AdminBookingController;
+use App\Http\Controllers\API\Pembayaran\PembayaranPengunjungController;
+use App\Http\Controllers\API\Pembayaran\PembayaranAdminController;
+use App\Http\Controllers\API\Booking_pengunjung\TrackingBookingController;
+use App\Http\Controllers\API\Booking_pengunjung\BookingController;
 
-//CRUD kategori pengeluaran
-Route::apiResource('kategori-pengeluaran', KategoriPengeluaranController::class);
+    Route::get('/test', function () {
+        return "API WORKING";
+    });
 
-//CRUD pengeluaran operasional
-Route::apiResource('pengeluaran-operasional', PengeluaranOperasionalController::class);
+    // ROUTE PUBLIC //
+    // untuk login admin
+    Route::post('/login', [AuthController::class, 'login']);
 
-//CRUD booking fasilitas
-Route::apiResource('booking-fasilitas', BookingFasilitasController::class);
+    // untuk booking pengunjung
+    Route::post('/bookings', [BookingController::class, 'store']);
 
-//CRUD berita
-Route::apiResource('berita', BeritaController::class);
+    // untuk pembayaran booking pengunjung
+    Route::post('/pembayaran', [
+        PembayaranPengunjungController::class,
+        'store'
+    ]);
 
-//CRUD client logos
-Route::apiResource('client-logos', ClientLogosController::class);
+    // untuk tracking booking pengunjung
+    Route::post('/tracking-booking', [
+        TrackingBookingController::class,
+        'track'
+    ]);
 
-//CRUD landing page settings
-Route::apiResource('landing-settings', LandingSettingsController::class);
+    Route::get('/tracking-booking/{id}', [
+        TrackingBookingController::class,
+        'detail'
+    ]);
 
-//CRUD testimoni
-Route::apiResource('testimoni', TestimoniController::class);
+    Route::get('dashboard', [App\Http\Controllers\Api\DashboardController::class, 'index']);
 
-// Dashboard API
-Route::get('dashboard', [App\Http\Controllers\Api\DashboardController::class, 'index']);
 
+
+    // ROUTE PROTECTED //
+    Route::middleware('auth:sanctum')->group(function () {
+
+        Route::post('/logout', [AuthController::class, 'logout']);
+
+        Route::get('/user', function (Request $request) {
+            return $request->user();
+        });
+    });
+
+    // ROUTE ADMIN //
+    Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+
+        // pengelolaan paket wisata
+        Route::apiResource('kategori-paket', KategoriPaketController::class);
+        Route::apiResource('paket-wisata', PaketWisataController::class);
+        Route::apiResource('paket-fasilitas', PaketFasilitasController::class);
+
+        // pengelolaan landing page (masih ngambang)
+        Route::apiResource('profil-wisata', ProfilWisataController::class);
+        Route::apiResource('berita', BeritaController::class);
+        Route::apiResource('client-logos', ClientLogosController::class);
+        Route::apiResource('landing-settings', LandingSettingsController::class);
+        Route::apiResource('testimoni', TestimoniController::class);
+
+
+        // proses dan pengelolaan booking
+        Route::apiResource('bookings', AdminBookingController::class);
+        Route::post('/bookings/{id}/fasilitas',[AdminBookingController::class, 'tambahFasilitas']);
+        Route::apiResource('pembayaran', PembayaranAdminController::class);
+
+        // pengelolaan fasilitas
+        Route::apiResource('kategori-fasilitas', KategoriFasilitasController::class);
+        Route::apiResource('fasilitas', FasilitasController::class);
+        Route::apiResource('paket-fasilitas', PaketFasilitasController::class);
+
+        // pengelolaan inventaris
+        Route::apiResource('kategori-inventaris', KategoriInventarisController::class);
+        Route::apiResource('subkategori-inventaris', SubkategoriInventarisController::class);
+        Route::apiResource('lokasi-penyimpanan', LokasiPenyimpananController::class);
+        Route::apiResource('jenis-inventaris', JenisInventarisController::class);
+        Route::apiResource('inventaris-unit', InventarisPerUnitController::class);
+
+        // pengelolaan pengeluaran
+        Route::apiResource('kategori-pengeluaran', KategoriPengeluaranController::class);
+        Route::apiResource('pengeluaran-operasional', PengeluaranOperasionalController::class);
+
+});

@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\Booking;
 use Carbon\Carbon;
 
@@ -11,15 +10,15 @@ class DashboardController extends Controller
     {
         $totalBooking = Booking::count();
 
-        $bookingHariIni = Booking::whereDate(
-            'tanggal_booking',   // sesuaikan nama kolom
-            Carbon::today()
-        )->count();
+        // $bookingHariIni = Booking::whereDate(
+        //     'tanggal_booking',   // sesuaikan nama kolom
+        //     Carbon::today()
+        // )->count();
 
-         $bookingHariIni = $bookingHariIni ?? 0;
+        $bookingHariIni = $bookingHariIni ?? 0;
 
         $totalPengunjung = Booking::sum(
-            'jumlah_orang'      // sesuaikan nama kolom
+            'jumlah_pengunjung'      // sesuaikan nama kolom
         );
 
         return view('admin.dashboard', compact(
