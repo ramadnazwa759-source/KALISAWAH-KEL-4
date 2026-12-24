@@ -25,12 +25,12 @@ use App\Http\Controllers\API\Kelola_fasilitas\KategoriFasilitasController;
 use App\Http\Controllers\API\Kelola_fasilitas\FasilitasController;
 
 use App\Http\Controllers\API\Kelola_booking\AdminBookingController;
-use App\Http\Controllers\API\Pembayaran\PembayaranPengunjungController;
+// use App\Http\Controllers\API\Pembayaran\PembayaranPengunjungController;
 use App\Http\Controllers\API\Pembayaran\PembayaranAdminController;
-use App\Http\Controllers\API\Booking_pengunjung\TrackingBookingController;
-use App\Http\Controllers\API\Booking_pengunjung\PengunjungBookingController;
+// use App\Http\Controllers\API\Booking_pengunjung\TrackingBookingController;
+// use App\Http\Controllers\API\Booking_pengunjung\PengunjungBookingController;
 
-use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
+// use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
 
     Route::get('/test', function () {
         return "API WORKING";
@@ -40,26 +40,25 @@ use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
     // untuk login admin
     Route::post('/login', [AuthController::class, 'login']);
 
-    // untuk booking pengunjung
-    Route::post('/bookings', [PengunjungBookingController::class, 'store'])->name('api.booking.store');
+    // // untuk booking pengunjung
+    // Route::post('/bookings', [PengunjungBookingController::class, 'store'])->name('api.booking.store');
 
-    // untuk pembayaran booking pengunjung
-    Route::post('/pembayaran', [
-        PembayaranPengunjungController::class,
-        'store'
-    ]);
+    // // untuk pembayaran booking pengunjung
+    // Route::post('/pembayaran', [
+    //     PembayaranPengunjungController::class,
+    //     'store'
+    // ]);
 
-    // untuk tracking booking pengunjung
-    Route::post('/tracking-booking', [
-        TrackingBookingController::class,
-        'track'
-    ]);
+    // // untuk tracking booking pengunjung
+    // Route::post('/tracking-booking', [
+    //     TrackingBookingController::class,
+    //     'track'
+    // ]);
 
-    Route::get('/tracking-booking/{id}', [
-        TrackingBookingController::class,
-        'detail'
-    ]);
-
+    // Route::get('/tracking-booking/{id}', [
+    //     TrackingBookingController::class,
+    //     'detail'
+    // ]);
 
 
     // ROUTE PROTECTED //
@@ -77,7 +76,7 @@ use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
 
         // pengelolaan paket wisata
         Route::apiResource('kategori-paket', KategoriPaketController::class);
-        Route::apiResource('paket-wisata', PaketWisataController::class);
+       Route::apiResource('paket-wisata', PaketWisataController::class)->except(['create']);
         Route::apiResource('paket-fasilitas', PaketFasilitasController::class);
 
         // pengelolaan landing page (masih ngambang)
@@ -85,51 +84,50 @@ use App\Http\Controllers\API\Pemilik\DashboardPemilikController;
         Route::apiResource('client-logos', ClientLogosController::class);
         Route::apiResource('landing-settings', LandingSettingsController::class);
 
-        // proses dan pengelolaan booking
-        Route::apiResource('bookings', AdminBookingController::class);
-        Route::post('/bookings/{id}/fasilitas',[AdminBookingController::class, 'tambahFasilitas']);
-        Route::apiResource('pembayaran', PembayaranAdminController::class);
+        // // proses dan pengelolaan booking
+        // Route::apiResource('bookings', AdminBookingController::class);
+        // Route::post('/bookings/{id}/fasilitas',[AdminBookingController::class, 'tambahFasilitas']);
+        // Route::apiResource('pembayaran', PembayaranAdminController::class);
 
         // pengelolaan fasilitas
         Route::apiResource('kategori-fasilitas', KategoriFasilitasController::class);
         Route::apiResource('fasilitas', FasilitasController::class);
 
         // pengelolaan inventaris
-        Route::apiResource('kategori-inventaris', KategoriInventarisController::class);
-        Route::apiResource('subkategori-inventaris', SubkategoriInventarisController::class);
-        Route::apiResource('lokasi-penyimpanan', LokasiPenyimpananController::class);
-        Route::apiResource('jenis-inventaris', JenisInventarisController::class);
-        Route::apiResource('inventaris-unit', InventarisPerUnitController::class);
+//         Route::apiResource('kategori-inventaris', KategoriInventarisController::class);
+//         Route::apiResource('subkategori-inventaris', SubkategoriInventarisController::class);
+//         Route::apiResource('lokasi-penyimpanan', LokasiPenyimpananController::class);
+//         Route::apiResource('jenis-inventaris', JenisInventarisController::class);
+//         Route::apiResource('inventaris-unit', InventarisPerUnitController::class);
 
-        // pengelolaan pengeluaran
-        Route::apiResource('kategori-pengeluaran', KategoriPengeluaranController::class);
-        Route::apiResource('pengeluaran-operasional', PengeluaranOperasionalController::class);
-
+//         // pengelolaan pengeluaran
+//         Route::apiResource('kategori-pengeluaran', KategoriPengeluaranController::class);
+//         Route::apiResource('pengeluaran-operasional', PengeluaranOperasionalController::class);
 });
 
-// ROUTE PEMILIK //
-Route::middleware(['auth:sanctum', 'pemilik'])
-    ->prefix('pemilik')
-    ->group(function () {
+// // ROUTE PEMILIK //
+// Route::middleware(['auth:sanctum', 'pemilik'])
+//     ->prefix('pemilik')
+//     ->group(function () {
 
-        Route::get('/dashboard', [
-            DashboardPemilikController::class,
-            'index'
-        ]);
+//         Route::get('/dashboard', [
+//             DashboardPemilikController::class,
+//             'index'
+//         ]);
 
-        Route::get('/laporan-pemasukan', [
-            DashboardPemilikController::class,
-            'laporanPemasukan'
-        ]);
+//         Route::get('/laporan-pemasukan', [
+//             DashboardPemilikController::class,
+//             'laporanPemasukan'
+//         ]);
 
-        Route::get('/laporan-pengeluaran', [
-            DashboardPemilikController::class,
-            'laporanPengeluaran'
-        ]);
+//         Route::get('/laporan-pengeluaran', [
+//             DashboardPemilikController::class,
+//             'laporanPengeluaran'
+//         ]);
 
-        Route::get('/laporan-booking', [
-            DashboardPemilikController::class,
-            'laporanBooking'
-        ]);
+//         Route::get('/laporan-booking', [
+//             DashboardPemilikController::class,
+//             'laporanBooking'
+//         ]);
 
-});
+// });

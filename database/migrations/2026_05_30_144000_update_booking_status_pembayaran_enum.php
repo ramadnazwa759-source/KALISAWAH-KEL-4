@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -7,11 +8,30 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement("ALTER TABLE `booking` MODIFY `status_pembayaran` ENUM('belum_bayar', 'dp', 'lunas', 'menunggu_verifikasi') NOT NULL DEFAULT 'belum_bayar'");
+        // Perubahan ENUM hanya diperlukan untuk MySQL.
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
+        DB::statement("
+            ALTER TABLE `booking`
+            MODIFY `status_pembayaran`
+            ENUM('belum_bayar', 'dp', 'lunas', 'menunggu_verifikasi')
+            NOT NULL DEFAULT 'belum_bayar'
+        ");
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE `booking` MODIFY `status_pembayaran` ENUM('belum_bayar', 'dp', 'lunas') NOT NULL DEFAULT 'belum_bayar'");
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
+        DB::statement("
+            ALTER TABLE `booking`
+            MODIFY `status_pembayaran`
+            ENUM('belum_bayar', 'dp', 'lunas')
+            NOT NULL DEFAULT 'belum_bayar'
+        ");
     }
 };

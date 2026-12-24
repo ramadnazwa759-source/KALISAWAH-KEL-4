@@ -8,15 +8,23 @@ use App\Models\User;
 
 class PemilikSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-   User::firstOrCreate(
-    ['email' => 'owner@gmail.com'],
-    [
-        'name' => 'Owner Kalisawah',
-        'password' => Hash::make('KlswhOwner@26'),
-        'role' => 'pemilik'
-    ]
-);
+        $email = env('PEMILIK_EMAIL');
+        $password = env('PEMILIK_PASSWORD');
+
+        if (!$email || !$password) {
+            $this->command->warn('PemilikSeeder dilewati karena konfigurasi PEMILIK_EMAIL atau PEMILIK_PASSWORD belum tersedia.');
+            return;
+        }
+
+        User::firstOrCreate(
+            ['email' => $email],
+            [
+                'name' => 'Owner Kalisawah',
+                'password' => Hash::make($password),
+                'role' => 'pemilik'
+            ]
+        );
     }
 }

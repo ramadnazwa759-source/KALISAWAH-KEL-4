@@ -46,7 +46,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(funct
     })->name('logout');
 
     Route::resource('kategori-paket', KategoriPaketController::class);
-    Route::resource('paket-wisata', PaketWisataController::class);
+    Route::apiResource('paket-wisata', PaketWisataController::class)->except(['create']);
     Route::resource('paket-fasilitas', PaketFasilitasController::class);
 
     // Route::resource('kategori-inventaris', KategoriInventarisController::class);
@@ -71,8 +71,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(funct
     // route::resource('pemasukan', PemasukanController::class);
 
     // Halaman
-    Route::get('/kabar/foto/{id}', [KabarController::class, 'getFoto'])->name('kabar.foto');
-    Route::resource('kabar', KabarController::class);
+    Route::resource('kabar', KabarController::class)->only(['index','store','update','destroy']);
     Route::resource('client-logos', ClientLogosController::class);
     Route::resource('landing-settings', LandingSettingsController::class);
 

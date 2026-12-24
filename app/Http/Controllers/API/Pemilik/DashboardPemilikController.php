@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Pembayaran;
 use App\Models\PengeluaranOperasional;
-use App\Models\InventarisPerUnit;
+use App\Models\InventarisPerunit;
 use Illuminate\Support\Carbon;
 
 class DashboardPemilikController extends Controller
@@ -28,7 +28,7 @@ class DashboardPemilikController extends Controller
         $pengunjung = Booking::whereDate('tanggal_kunjungan', $today)
             ->sum('jumlah_pengunjung');
 
-        $inventaris = InventarisPerUnit::where('kondisi_unit', 'baik')
+        $inventaris = InventarisPerunit::where('kondisi_unit', 'baik')
             ->count();
 
         return response()->json([
