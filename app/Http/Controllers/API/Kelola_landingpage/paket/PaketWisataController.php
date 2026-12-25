@@ -10,23 +10,37 @@ use App\Models\KategoriPaket; // untuk ambil data kategori di dropdown modal
 class PaketWisataController extends Controller
 {
 
-    public function index(Request $request)
-    {
-        $data = PaketWisata::all();
+   public function index(Request $request)
+{
+    $query = PaketWisata::query();
 
-        // Ambil data kategori untuk dropdown modal
-        $categories = KategoriPaket::all();
-
-        // Jika diakses melalui API, tampilkan JSON
-        if ($request->is('api/*')) {
-            return response()->json($data, 200);
-        }
-
-        // Jika diakses melalui web, tampilkan HTML
-        return view('admin.layanan.PaketWisata.index', compact('data', 'categories'));
+    // Pencarian berdasarkan nama paket
+    if ($request->filled('search')) {
+        $query->where(
+            'nama_paket',
+            'like',
+            '%' . $request->search . '%'
+        );
     }
 
+    // Filter berdasarkan kategori
+    if ($request->filled('kategori') && $request->kategori !== 'all') {
+        $query->where('kategori_paket_id', $request->kategori);
+    }
 
+    $data = $query->get();
+
+    $categories = KategoriPaket::all();
+
+    if ($request->is('api/*')) {
+        return response()->json($data, 200);
+    }
+
+    return view(
+        'admin.layanan.PaketWisata.index',
+        compact('data', 'categories')
+    );
+}
 
     public function show($id)
     {
