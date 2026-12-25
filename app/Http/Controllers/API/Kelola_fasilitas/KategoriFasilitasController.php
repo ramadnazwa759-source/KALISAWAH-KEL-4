@@ -36,8 +36,8 @@ class KategoriFasilitasController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_kategori' => 'required|string|max:255'
-        ]);
+    'nama_kategori' => 'required|string|min:3|max:255'
+]);
 
         $data = KategoriFasilitas::create([
             'nama_kategori' => $request->nama_kategori
@@ -58,10 +58,9 @@ class KategoriFasilitasController extends Controller
                 'message' => 'Data tidak ditemukan'
             ], 404);
         }
-
-        $request->validate([
-            'nama_kategori' => 'required|string|max:255'
-        ]);
+$request->validate([
+    'nama_kategori' => 'required|string|min:3|max:255'
+]);
 
         $data->update([
             'nama_kategori' => $request->nama_kategori

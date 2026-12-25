@@ -35,8 +35,8 @@ class KabarController extends Controller
     // POST tambah kabar
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'judul'       => 'required|string|max:255',
+            $validated = $request->validate([
+            'judul' => 'sometimes|required|string|min:3|max:255',
             'isi_kabar'  => 'required',
             'tanggal'     => 'required|date',
             'foto'        => 'required|image|mimes:jpg,jpeg,png|max:2048',
@@ -69,13 +69,12 @@ class KabarController extends Controller
     $kabar = Kabar::findOrFail($id);
 
     // Validasi input dari form
-    $validated = $request->validate([
-        'judul' => 'sometimes|required|string|max:255',
-        'isi_kabar' => 'sometimes|required',
-        'tanggal' => 'sometimes|required|date',
-        'foto' => 'sometimes|image|mimes:jpg,jpeg,png|max:2048',
-    ]);
-
+   $validated = $request->validate([
+    'judul' => 'sometimes|required|string|min:3|max:255',
+    'isi_kabar' => 'sometimes|required',
+    'tanggal' => 'sometimes|required|date',
+    'foto' => 'sometimes|image|mimes:jpg,jpeg,png|max:2048',
+]);
     // Masukkan hasil validasi ke variabel data
     $data = $validated;
 

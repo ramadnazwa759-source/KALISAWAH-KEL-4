@@ -183,18 +183,20 @@ class ProfilWisataController extends Controller
         return redirect()->back();
     }
 
-    public function showKategori($slug)
-    {
-        $kategori = \App\Models\KategoriPaket::where('slug', $slug)->firstOrFail();
+    
+public function showKategori($slug)
+{
+    $kategori = \App\Models\KategoriPaket::where('slug', $slug)->firstOrFail();
 
-        $pakets = \App\Models\PaketWisata::with('fasilitas')
-            ->where('kategori_paket_id', $kategori->id)
-            ->get();
+    $pakets = \App\Models\PaketWisata::with('fasilitas')
+        ->where('kategori_paket_id', $kategori->id)
+        ->where('status', 'Aktif')
+        ->get();
 
-        return view(
-            'pengunjung.halaman-paket.detail-paket',
-            compact('kategori', 'pakets')
-        );
-    }
+    return view(
+        'pengunjung.halaman-paket.detail-paket',
+        compact('kategori', 'pakets')
+    );
+}
 
 }

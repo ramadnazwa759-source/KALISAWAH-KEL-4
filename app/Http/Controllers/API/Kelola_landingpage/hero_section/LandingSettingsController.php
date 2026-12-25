@@ -165,14 +165,14 @@ class LandingSettingsController extends Controller
                 Storage::disk('public')->delete($setting->hero_image_path);
             }
 
-            // generate nama file aman
+            // Generate nama file aman
             $filename = Str::uuid() . '.' .
                 $request->file('hero_image')->getClientOriginalExtension();
 
-            // simpan file baru
+            // Simpan file baru
             $path = $request->file('hero_image')->storeAs('landing', $filename, 'public');
 
-            // simpan path file baru
+            // Simpan path file baru
             $setting->hero_image_path = $path;
         }
 

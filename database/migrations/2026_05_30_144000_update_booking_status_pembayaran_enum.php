@@ -1,17 +1,32 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement("ALTER TABLE `booking` MODIFY `status_pembayaran` ENUM('belum_bayar', 'dp', 'lunas', 'menunggu_verifikasi') NOT NULL DEFAULT 'belum_bayar'");
+        Schema::table('booking', function (Blueprint $table) {
+            $table->enum('status_pembayaran', [
+                'belum_bayar',
+                'dp',
+                'lunas',
+                'menunggu_verifikasi'
+            ])->default('belum_bayar')->change();
+        });
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE `booking` MODIFY `status_pembayaran` ENUM('belum_bayar', 'dp', 'lunas') NOT NULL DEFAULT 'belum_bayar'");
+        Schema::table('booking', function (Blueprint $table) {
+            $table->enum('status_pembayaran', [
+                'belum_bayar',
+                'dp',
+                'lunas'
+            ])->default('belum_bayar')->change();
+        });
     }
 };
