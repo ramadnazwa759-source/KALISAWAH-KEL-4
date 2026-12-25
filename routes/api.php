@@ -103,7 +103,7 @@ use App\Http\Controllers\API\Pembayaran\PembayaranAdminController;
 //         // pengelolaan pengeluaran
 //         Route::apiResource('kategori-pengeluaran', KategoriPengeluaranController::class);
 //         Route::apiResource('pengeluaran-operasional', PengeluaranOperasionalController::class);
-});
+    });
 
 // // ROUTE PEMILIK //
 // Route::middleware(['auth:sanctum', 'pemilik'])

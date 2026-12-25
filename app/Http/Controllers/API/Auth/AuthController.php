@@ -14,7 +14,7 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        dd($request->all()); // login
+        // dd($request->all()); // login
 
         $request->validate([
             'email' => 'required|email',
