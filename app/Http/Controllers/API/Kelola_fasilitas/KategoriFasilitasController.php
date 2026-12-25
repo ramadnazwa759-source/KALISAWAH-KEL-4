@@ -8,15 +8,18 @@ use App\Models\KategoriFasilitas;
 
 class KategoriFasilitasController extends Controller
 {
-    // tampil semua kategori
-    public function index()
+
+    public function index(Request $request)
     {
         $data = KategoriFasilitas::all();
 
-        // return response()->json($data, 200);
+        if ($request->is('api/*')) {
+            return response()->json($data, 200);
+        }
 
         return view('admin.kelola_fasilitas.kategori', compact('data'));
     }
+
 
     // tampil detail kategori
     public function show($id)

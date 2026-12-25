@@ -9,16 +9,19 @@ use Illuminate\Support\Facades\Storage;
 
 class FasilitasController extends Controller
 {
+
     // tampil semua fasilitas
-    public function index()
+    public function index(Request $request)
     {
         $data = Fasilitas::with('kategori')->get();
 
-        // return response()->json($data, 200);
+        if ($request->is('api/*')) {
+            return response()->json($data, 200);
+        }
 
         return view('admin.kelola_fasilitas.fasilitas', compact('data'));
-
     }
+
 
     // tampil detail fasilitas
     public function show($id)

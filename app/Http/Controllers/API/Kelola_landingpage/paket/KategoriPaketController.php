@@ -15,10 +15,17 @@ class KategoriPaketController extends Controller
     | MENAMPILKAN SEMUA DATA
     |--------------------------------------------------------------------------
     |*/
-    public function index()
+
+    public function index(Request $request)
     {
         $kategoris = KategoriPaket::orderBy('id', 'desc')->paginate(6);
 
+        // Jika diakses melalui API
+        if ($request->is('api/*')) {
+            return response()->json($kategoris, 200);
+        }
+
+        // Jika diakses melalui Web
         return view(
             'admin.layanan.KategoriPaket.index',
             compact('kategoris')

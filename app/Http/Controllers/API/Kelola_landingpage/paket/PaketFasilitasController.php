@@ -9,12 +9,16 @@ use Illuminate\Http\Request;
 
 class PaketFasilitasController extends Controller
 {
-    // GET /api/paket-fasilitas
-    public function index()
-    {
-        // return response()->json(PaketFasilitas::all(), 200);
 
-        return view('admin.layanan.paket_fasilitas.index');
+    public function index(Request $request)
+    {
+        $data = PaketFasilitas::all();
+
+        if ($request->is('api/*')) {
+            return response()->json($data, 200);
+        }
+
+        return view('admin.layanan.paket_fasilitas.index', compact('data'));
     }
 
     // POST /api/paket-fasilitas

@@ -12,21 +12,30 @@ use Illuminate\Http\Request;
 
 class ProfilWisataController extends Controller
 {
-    public function index()
+        public function index(Request $request)
     {
         $categories = KategoriPaket::all();
         $kabars = Kabar::latest('tanggal')->take(3)->get();
-
-        // AMBIL DATA LOGO INSTANSI DARI TABEL client_logos
         $experiences = \DB::table('client_logos')->get();
-
-        // 2. AMBIL DATA SETTING LANDING PAGE TERBARU
         $landingSetting = LandingSetting::first();
-
         $testimoni = \App\Models\Testimoni::latest()->get();
 
-        // Kirim semua variabel ($categories, $kabars, $experiences, $landingSetting) ke view home
-        return view('pengunjung.landing-page.home', compact('categories', 'kabars', 'experiences', 'landingSetting', 'testimoni'));
+        $data = ProfilWisata::all();
+
+        if ($request->is('api/*')) {
+            return response()->json([
+                'success' => true,
+                'data' => $data
+            ], 200);
+        }
+
+        return view('pengunjung.landing-page.home', compact(
+            'categories',
+            'kabars',
+            'experiences',
+            'landingSetting',
+            'testimoni'
+        ));
     }
 
     /**

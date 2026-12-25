@@ -9,17 +9,23 @@ use App\Models\KategoriPaket; // untuk ambil data kategori di dropdown modal
 
 class PaketWisataController extends Controller
 {
-    // GET /api/paket-wisata
-    public function index()
+
+    public function index(Request $request)
     {
         $data = PaketWisata::all();
 
-        // Ambil data kategori untuk modal tambah
+        // Ambil data kategori untuk dropdown modal
         $categories = KategoriPaket::all();
 
-        // Pastikan nama di dalam compact sesuai dengan nama variabel di atas
+        // Jika diakses melalui API, tampilkan JSON
+        if ($request->is('api/*')) {
+            return response()->json($data, 200);
+        }
+
+        // Jika diakses melalui web, tampilkan HTML
         return view('admin.layanan.PaketWisata.index', compact('data', 'categories'));
     }
+
 
 
     public function show($id)

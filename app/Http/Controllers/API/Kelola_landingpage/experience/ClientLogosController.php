@@ -14,14 +14,20 @@ class ClientLogosController extends Controller
     /**
      * Ambil semua logo perusahaan
      */
-    public function index()
+
+    public function index(Request $request)
     {
         $logos = ClientLogo::latest()->get();
 
-        // return response()->json([
-        //     'success' => true,
-        //     'data' => $logos
-        // ]);
+        // Jika diakses melalui API
+        if ($request->is('api/*')) {
+            return response()->json([
+                'success' => true,
+                'data' => $logos
+            ], 200);
+        }
+
+        // Jika diakses melalui Web
         return view('admin.kelola_halaman.logo', compact('logos'));
     }
 

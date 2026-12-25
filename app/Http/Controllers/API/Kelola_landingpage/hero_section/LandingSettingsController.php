@@ -13,17 +13,20 @@ class LandingSettingsController extends Controller
     /**
      * Ambil landing setting
      */
-    public function index()
+    public function index(Request $request)
     {
         $setting = LandingSetting::first();
 
-        // return response()->json([
-        //     'success' => true,
-        //     'data' => $setting
-        // ]);
+        // Jika diakses melalui API, tampilkan JSON
+        if ($request->is('api/*')) {
+            return response()->json([
+                'success' => true,
+                'data' => $setting
+            ], 200);
+        }
 
+        // Jika diakses melalui web admin, tampilkan halaman Blade
         return view('admin.kelola_halaman.landing', compact('setting'));
-
     }
 
     /**
