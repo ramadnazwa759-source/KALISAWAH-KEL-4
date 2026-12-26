@@ -94,7 +94,7 @@
 
                     <li>
 
-                        <a href="{{ route('pengunjung.booking.booking-form', ['kategori' => $category->id]) }}"
+                        <a href="{{ route('kategori.detail', $category->slug) }}">
                            class="hover:text-secondary transition-colors block py-0.5">
 
                             {{ $category->nama_kategori }}
