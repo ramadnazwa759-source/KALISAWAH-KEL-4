@@ -45,7 +45,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(funct
         return redirect('/admin/login');
     })->name('logout');
 
-    Route::resource('kategori-paket', KategoriPaketController::class);
+    Route::resource('kategori-paket', KategoriPaketController::class)->except(['create', 'edit']);
     Route::apiResource('paket-wisata', PaketWisataController::class)->except(['create']);
     Route::resource('paket-fasilitas', PaketFasilitasController::class);
 
@@ -55,8 +55,8 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(funct
     // Route::resource('lokasi-penyimpanan', LokasiPenyimpananController::class);
     // Route::resource('inventaris-perunit', InventarisPerUnitController::class);
 
-    Route::resource('kategori-fasilitas', KategoriFasilitasController::class);
-    Route::resource('fasilitas', FasilitasController::class);
+    Route::resource('kategori-fasilitas', KategoriFasilitasController::class)->except(['create', 'edit']);
+    Route::resource('fasilitas', FasilitasController::class)->except(['create', 'edit']);
 
     // Route::get('fasilitas-booking', [FasilitasController::class, 'fasilitasBooking']);
     // Route::put('booking-admin/update/{id}', [AdminBookingController::class, 'update']);
@@ -72,9 +72,8 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(funct
 
     // Halaman
     Route::resource('kabar', KabarController::class)->only(['index','store','update','destroy']);
-    Route::resource('client-logos', ClientLogosController::class);
-    Route::resource('landing-settings', LandingSettingsController::class);
-
+    Route::resource('client-logos', ClientLogosController::class)->except(['create', 'show', 'edit']);
+    Route::resource('landing-settings', LandingSettingsController::class)->only(['index', 'store', 'update']);
 });
 
 /* 2. SEKTOR PENGUNJUNG */
