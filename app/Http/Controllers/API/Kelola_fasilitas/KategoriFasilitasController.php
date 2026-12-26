@@ -8,7 +8,6 @@ use App\Models\KategoriFasilitas;
 
 class KategoriFasilitasController extends Controller
 {
-
     public function index(Request $request)
     {
         $data = KategoriFasilitas::all();
@@ -20,8 +19,6 @@ class KategoriFasilitasController extends Controller
         return view('admin.kelola_fasilitas.kategori', compact('data'));
     }
 
-
-    // tampil detail kategori
     public function show($id)
     {
         $data = KategoriFasilitas::find($id);
@@ -35,23 +32,28 @@ class KategoriFasilitasController extends Controller
         return response()->json($data, 200);
     }
 
-    // tambah kategori
+    // Tambah kategori
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255'
         ]);
 
-        $data = KategoriFasilitas::create([
-            'nama_kategori' => $request->nama_kategori
-        ]);
+        $data = KategoriFasilitas::create($validated);
 
-        // return response()->json($data, 201);
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Kategori berhasil ditambahkan',
+                'data' => $data
+            ], 201);
+        }
 
-        return redirect()->route('admin.kategori-fasilitas.index')->with('success', 'Kategori berhasil ditambahkan');
+        return redirect()
+            ->route('admin.kategori-fasilitas.index')
+            ->with('success', 'Kategori berhasil ditambahkan');
     }
 
-    // update kategori
+    // Update kategori
     public function update(Request $request, $id)
     {
         $data = KategoriFasilitas::find($id);
@@ -62,21 +64,26 @@ class KategoriFasilitasController extends Controller
             ], 404);
         }
 
-        $request->validate([
+        $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255'
         ]);
 
-        $data->update([
-            'nama_kategori' => $request->nama_kategori
-        ]);
+        $data->update($validated);
 
-        // return response()->json($data, 200);
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Kategori berhasil diperbarui',
+                'data' => $data
+            ], 200);
+        }
 
-        return redirect()->route('admin.kategori-fasilitas.index')->with('success', 'Kategori berhasil diperbarui');
+        return redirect()
+            ->route('admin.kategori-fasilitas.index')
+            ->with('success', 'Kategori berhasil diperbarui');
     }
 
-    // hapus kategori
-    public function destroy($id)
+    // Hapus kategori
+    public function destroy(Request $request, $id)
     {
         $data = KategoriFasilitas::find($id);
 
@@ -88,10 +95,14 @@ class KategoriFasilitasController extends Controller
 
         $data->delete();
 
-        // return response()->json([
-        //     'message' => 'Berhasil dihapus'
-        // ], 200);
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Kategori berhasil dihapus'
+            ], 200);
+        }
 
-        return redirect()->route('admin.kategori-fasilitas.index')->with('success', 'Kategori berhasil dihapus');
+        return redirect()
+            ->route('admin.kategori-fasilitas.index')
+            ->with('success', 'Kategori berhasil dihapus');
     }
 }

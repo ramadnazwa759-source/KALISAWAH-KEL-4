@@ -54,74 +54,104 @@ class PaketWisataController extends Controller
     }
 
     // POST
-    public function store(Request $request)
-    {
-        $request->validate([
-            'kategori_paket_id' => 'required|exists:kategori_paket,id',
-            'nama_paket' => 'required|string',
-            'deskripsi' => 'required|string',
-            'harga' => 'required|numeric',
-            'kapasitas' => 'required|integer',
-            'durasi' => 'required|string',
-            'status' => 'required|string',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        ]);
+   public function store(Request $request)
+{
+    $validated = $request->validate([
+        'kategori_paket_id' => 'required|exists:kategori_paket,id',
+        'nama_paket' => 'required|string',
+        'deskripsi' => 'required|string',
+        'durasi' => 'required|string',
+        'harga' => 'required|numeric|min:0',
+        'kapasitas' => 'required|integer|min:1',
+        'status' => 'required',
+    ]);
 
-        $data = $request->all();
+    $data = $validated;
 
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('paket_wisata', 'public');
-        }
-
-        $paket = PaketWisata::create($data);
-
-        return redirect()->route('admin.paket-wisata.index')->with('success', 'Paket berhasil ditambah');
-
+    if ($request->hasFile('gambar')) {
+        $data['gambar'] = $request->file('gambar')
+            ->store('paket_wisata', 'public');
     }
+
+    $paket = PaketWisata::create($data);
+
+    if ($request->is('api/*')) {
+        return response()->json([
+            'message' => 'Paket berhasil ditambahkan',
+            'data' => $paket
+        ], 201);
+    }
+
+    return redirect()->route('admin.paket-wisata.index')
+        ->with('success', 'Paket berhasil ditambah');
+}
 
     // PUT
     public function update(Request $request, $id)
-    {
-        $paket = PaketWisata::find($id);
+{
+    $paket = PaketWisata::find($id);
 
-        if (!$paket) {
-            return response()->json(['message' => 'Data tidak ditemukan'], 404);
-        }
-
-        $request->validate([
-            'kategori_paket_id' => 'required|exists:kategori_paket,id',
-            'nama_paket' => 'required|string',
-            'deskripsi' => 'required|string',
-            'harga' => 'required|numeric',
-            'kapasitas' => 'required|integer',
-            'durasi' => 'required|string',
-            'status' => 'required|string',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        ]);
-
-        $data = $request->all();
-
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('paket_wisata', 'public');
-        }
-
-        $paket->update($data);
-
-        return redirect()->route('admin.paket-wisata.index')->with('success', 'Paket berhasil diedit');
+    if (!$paket) {
+        return response()->json([
+            'message' => 'Data tidak ditemukan'
+        ], 404);
     }
 
-    // DELETE
-    public function destroy($id)
+    $validated = $request->validate([
+        'kategori_paket_id' => 'required|exists:kategori_paket,id',
+        'nama_paket' => 'required|string',
+        'deskripsi' => 'required|string',
+        'durasi' => 'required|string',
+        'harga' => 'required|numeric|min:0',
+        'kapasitas' => 'required|integer|min:1',
+        'status' => 'required',
+    ]);
+
+    $data = $validated;
+
+    if ($request->hasFile('gambar')) {
+        $data['gambar'] = $request->file('gambar')
+            ->store('paket_wisata', 'public');
+    }
+
+    $paket->update($data);
+
+    if ($request->is('api/*')) {
+        return response()->json([
+            'message' => 'Paket berhasil diperbarui',
+            'data' => $paket
+        ], 200);
+    }
+
+    return redirect()->route('admin.paket-wisata.index')
+        ->with('success', 'Paket berhasil diedit');
+}
+
+   // DELETE
+    public function destroy(Request $request, $id)
     {
         $paket = PaketWisata::find($id);
 
         if (!$paket) {
-            return response()->json(['message' => 'Data tidak ditemukan'], 404);
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'message' => 'Data tidak ditemukan'
+                ], 404);
+            }
+
+            return redirect()->route('admin.paket-wisata.index')
+                ->with('error', 'Data tidak ditemukan');
         }
 
         $paket->delete();
 
-        return redirect()->route('admin.paket-wisata.index')->with('success', 'Paket berhasil dihapus');
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Paket berhasil dihapus'
+            ], 200);
+        }
 
+        return redirect()->route('admin.paket-wisata.index')
+            ->with('success', 'Paket berhasil dihapus');
     }
 }

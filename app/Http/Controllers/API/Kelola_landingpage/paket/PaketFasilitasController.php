@@ -37,22 +37,26 @@ class PaketFasilitasController extends Controller
                 'integer',
                 'exists:paket_wisata,id'
             ],
-
             'fasilitas_id' => [
                 'required',
                 'integer',
                 Rule::exists('fasilitas', 'id')
                     ->where('tipe_fasilitas', 'paket')
             ],
-
             'jumlah' => 'required|integer|min:1',
-
             'keterangan' => 'nullable|string'
         ]);
 
-        DB::transaction(function () use ($validated) {
-            PaketFasilitas::create($validated);
+        $data = DB::transaction(function () use ($validated) {
+            return PaketFasilitas::create($validated);
         });
+
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Paket fasilitas berhasil ditambahkan',
+                'data' => $data
+            ], 201);
+        }
 
         return redirect()
             ->route('admin.paket-fasilitas.index')
@@ -71,9 +75,15 @@ class PaketFasilitasController extends Controller
     }
 
     // Mengubah hubungan paket dan fasilitas
-    public function update(Request $request, $id)
+   public function update(Request $request, $id)
     {
-        $paketFasilitas = PaketFasilitas::findOrFail($id);
+        $paketFasilitas = PaketFasilitas::find($id);
+
+        if (!$paketFasilitas) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
 
         $validated = $request->validate([
             'paket_wisata_id' => [
@@ -81,25 +91,26 @@ class PaketFasilitasController extends Controller
                 'integer',
                 'exists:paket_wisata,id'
             ],
-
             'fasilitas_id' => [
                 'required',
                 'integer',
                 Rule::exists('fasilitas', 'id')
                     ->where('tipe_fasilitas', 'paket')
             ],
-
             'jumlah' => 'required|integer|min:1',
-
             'keterangan' => 'nullable|string'
         ]);
 
-        DB::transaction(function () use (
-            $paketFasilitas,
-            $validated
-        ) {
+        DB::transaction(function () use ($paketFasilitas, $validated) {
             $paketFasilitas->update($validated);
         });
+
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Paket fasilitas berhasil diperbarui',
+                'data' => $paketFasilitas->fresh()
+            ], 200);
+        }
 
         return redirect()
             ->route('admin.paket-fasilitas.index')
@@ -107,11 +118,23 @@ class PaketFasilitasController extends Controller
     }
 
     // Menghapus hubungan paket dan fasilitas
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $paketFasilitas = PaketFasilitas::findOrFail($id);
+        $paketFasilitas = PaketFasilitas::find($id);
+
+        if (!$paketFasilitas) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
 
         $paketFasilitas->delete();
+
+        if ($request->is('api/*')) {
+            return response()->json([
+                'message' => 'Paket fasilitas berhasil dihapus'
+            ], 200);
+        }
 
         return redirect()
             ->route('admin.paket-fasilitas.index')

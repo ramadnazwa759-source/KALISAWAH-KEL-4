@@ -128,7 +128,7 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <label class="form-label fw-semibold">Harga (Rp)</label>
-                                                    <input type="number" name="harga" class="form-control @error('harga') is-invalid @enderror" value="{{ old('harga', $item->harga) }}" required>
+                                                    <input type="number" name="harga" min="0" class="form-control @error('harga') is-invalid @enderror" value="{{ old('harga', $item->harga) }}" required>
                                                     @error('harga') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                                 <div class="col-md-4">
@@ -138,7 +138,7 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <label class="form-label fw-semibold">Kapasitas</label>
-                                                    <input type="number" name="kapasitas" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas', $item->kapasitas) }}" required>
+                                                    <input type="number" name="kapasitas" min="1" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas', $item->kapasitas) }}" required>
                                                     @error('kapasitas') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                                 <div class="col-12">
@@ -211,7 +211,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-semibold">Harga (Rp)</label>
-                            <input type="number" name="harga" class="form-control @error('harga') is-invalid @enderror" value="{{ old('harga') }}" required>
+                            <input type="number" name="harga" min="0" class="form-control @error('harga') is-invalid @enderror" value="{{ old('harga') }}" required>
                             @error('harga') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-md-4">
@@ -221,7 +221,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-semibold">Kapasitas</label>
-                            <input type="number" name="kapasitas" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas') }}" required>
+                            <input type="number" name="kapasitas" min="1" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas') }}" required>
                             @error('kapasitas') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-12">
