@@ -51,6 +51,7 @@
     style="background-color: #0B1224 !important;"
     class="text-white pt-20 pb-10 px-6 md:px-20 scroll-mt-20">
 
+    {{-- Footer Content --}}
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
         {{-- Logo & Lokasi --}}
@@ -74,7 +75,6 @@
                class="text-secondary hover:underline flex items-center gap-2 text-sm font-semibold">
 
                 <i class="fa-solid fa-location-dot"></i>
-
                 Lihat di Maps
 
             </a>
@@ -93,20 +93,18 @@
                 @forelse($footerCategories as $category)
 
                     <li>
-
-                        <a href="{{ route('kategori.detail', $category->slug) }}">
+                        <a href="{{ route('kategori.detail', ['slug' => $category->slug]) }}"
                            class="hover:text-secondary transition-colors block py-0.5">
 
                             {{ $category->nama_kategori }}
 
                         </a>
-
                     </li>
 
                 @empty
 
                     <li class="text-gray-500">
-                        Belum ada kategori paket
+                        Belum ada kategori paket.
                     </li>
 
                 @endforelse
@@ -127,14 +125,12 @@
                 @foreach($footerData['about_menu'] as $menu)
 
                     <li>
-
                         <a href="{{ $menu['url'] }}"
                            class="hover:text-secondary transition-colors block py-0.5">
 
                             {{ $menu['label'] }}
 
                         </a>
-
                     </li>
 
                 @endforeach
@@ -151,15 +147,21 @@
             </h3>
 
             <ul class="space-y-4 text-gray-400 text-sm list-none p-0">
-            <li class="flex items-center gap-3">
-                <i class="fa-solid fa-phone text-secondary"></i>
 
-                <a href="https://wa.me/628176421713"
-                target="_blank"
-                class="hover:text-secondary transition-colors">
-                    {{ $footerData['contact']['phone'] }}
-                </a>
-            </li>
+                <li class="flex items-center gap-3">
+
+                    <i class="fa-solid fa-phone text-secondary"></i>
+
+                    <a href="https://wa.me/628176421713"
+                       target="_blank"
+                       class="hover:text-secondary transition-colors">
+
+                        {{ $footerData['contact']['phone'] }}
+
+                    </a>
+
+                </li>
+
             </ul>
 
             <div class="flex gap-4 mt-8">
@@ -167,6 +169,7 @@
                 @foreach($footerData['contact']['socials'] as $social)
 
                     <a href="{{ $social['url'] }}"
+                       target="_blank"
                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors text-white">
 
                         <i class="fa-brands {{ $social['icon'] }}"></i>
@@ -185,7 +188,7 @@
     <div class="max-w-7xl mx-auto border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
 
         <p>
-            © {{ $footerData['copyright']['year'] }}
+            &copy; {{ $footerData['copyright']['year'] }}
             {{ $footerData['copyright']['text'] }}
         </p>
 
