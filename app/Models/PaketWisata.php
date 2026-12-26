@@ -30,10 +30,14 @@ class PaketWisata extends Model
         return $this->hasMany(Booking::class, 'id_paket');
     }
 
-    public function fasilitas()
+   public function fasilitas()
     {
-        return $this->belongsToMany(Fasilitas::class, 'paket_fasilitas', 'paket_wisata_id', 'id')
-                    ->withPivot('jumlah', 'keterangan');
+        return $this->belongsToMany(
+            Fasilitas::class,
+            'paket_fasilitas',
+            'paket_wisata_id',
+            'fasilitas_id'
+        )->withPivot('jumlah', 'keterangan');
     }
 
     public function getNamaAttribute()

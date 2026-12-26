@@ -22,7 +22,6 @@ class Fasilitas extends Model
         'status'
     ];
 
-    // relasi ke kategori fasilitas
     public function kategori()
     {
         return $this->belongsTo(
@@ -31,28 +30,29 @@ class Fasilitas extends Model
         );
     }
 
-    // relasi ke paket fasilitas
     public function paketFasilitas()
     {
-        return $this->hasMany(PaketFasilitas::class);
+        return $this->hasMany(
+            PaketFasilitas::class,
+            'fasilitas_id'
+        );
     }
 
-    // relasi ke booking fasilitas
     public function bookingFasilitas()
     {
-        return $this->hasMany(BookingFasilitas::class);
+        return $this->hasMany(
+            BookingFasilitas::class,
+            'fasilitas_id'
+        );
     }
-
-    // Di dalam file App\Models\Fasilitas.php
 
     public function paketWisata()
     {
-        // Kebalikan dari relasi di PaketWisata
         return $this->belongsToMany(
-            PaketWisata::class, 
-            'paket_fasilitas', 
-            'id_fasilitas',    // FK dari model ini (Fasilitas) di tabel pivot
-            'paket_wisata_id'  // FK dari model lawan (PaketWisata) di tabel pivot
-        );
+            PaketWisata::class,
+            'paket_fasilitas',
+            'fasilitas_id',
+            'paket_wisata_id'
+        )->withPivot('jumlah', 'keterangan');
     }
 }

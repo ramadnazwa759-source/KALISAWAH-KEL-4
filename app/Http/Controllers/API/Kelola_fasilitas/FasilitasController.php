@@ -106,111 +106,89 @@ class FasilitasController extends Controller
         return redirect()->back()->with('success', 'Fasilitas berhasil ditambahkan');
     }
 
-    // update fasilitas
-    public function update(Request $request, $id)
-    {
-        $data = Fasilitas::find($id);
 
-        if (!$data) {
-            // return response()->json([
-            //     'message' => 'Data tidak ditemukan'
-            // ], 404);
+public function update(Request $request, $id)
+{
+    $data = Fasilitas::find($id);
 
-            return redirect()->back()->with('error', 'Data tidak ditemukan');
-        }
-
-        $request->validate([
-            'kategori_fasilitas_id' => 'nullable|exists:kategori_fasilitas,id',
-            'nama_fasilitas' => 'required|string|max:255',
-            'tipe_fasilitas' => 'required|in:informasi,paket,sewa',
-            'harga' => 'nullable|numeric|min:0',
-            'stok' => 'nullable|integer|min:0',
-            'deskripsi' => 'nullable|string',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'status' => 'required|in:aktif,nonaktif'
-        ]);
-
-        // validasi fasilitas sewa
-        if ($request->tipe_fasilitas == 'sewa') {
-
-            if ($request->harga === null) {
-                // return response()->json([
-                //     'message' => 'Harga wajib diisi untuk fasilitas sewa'
-                // ], 422);
-
-                return redirect()->back()->with('error', 'Harga wajib diisi untuk fasilitas sewa')->withInput();
-            }
-
-            if ($request->stok === null) {
-                // return response()->json([
-                //     'message' => 'Stok wajib diisi untuk fasilitas sewa'
-                // ], 422);
-
-                return redirect()->back()->with('error', 'Stok wajib diisi untuk fasilitas sewa')->withInput();
-            }
-        }
-
-        // ganti gambar
-        if ($request->hasFile('gambar')) {
-
-            // hapus gambar lama
-            if ($data->gambar) {
-
-                Storage::disk('public')
-                        ->delete($data->gambar);
-            }
-
-            // upload gambar baru
-            $data->gambar = $request->file('gambar')
-                                    ->store('fasilitas', 'public');
-        }
-
-        // update data
-        $data->update([
-            'kategori_fasilitas_id' => $request->kategori_fasilitas_id,
-            'nama_fasilitas' => $request->nama_fasilitas,
-            'tipe_fasilitas' => $request->tipe_fasilitas,
-            'harga' => $request->harga,
-            'stok' => $request->stok,
-            'deskripsi' => $request->deskripsi,
-            'status' => $request->status
-        ]);
-
-        //  return response()->json([
-        //     'message' => 'Fasilitas berhasil diupdate',
-        //     'data' => $data
-        // ], 200);
-
-        return redirect()->back()->with('success', 'Fasilitas berhasil diupdate');
+    if (!$data) {
+        return redirect()->back()
+            ->with('error', 'Data tidak ditemukan');
     }
 
-    // hapus fasilitas
+    $validated = $request->validate([
+        'kategori_fasilitas_id' => 'nullable|exists:kategori_fasilitas,id',
+        'nama_fasilitas' => 'required|string|max:255',
+        'tipe_fasilitas' => 'required|in:informasi,paket,sewa',
+        'harga' => 'nullable|numeric|min:0',
+        'stok' => 'nullable|integer|min:0',
+        'deskripsi' => 'nullable|string',
+        'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'status' => 'required|in:aktif,nonaktif'
+    ]);
+
+    if ($request->tipe_fasilitas == 'sewa') {
+        if ($request->harga === null || $request->harga === '') {
+            return redirect()->back()
+                ->with('error', 'Harga wajib diisi untuk fasilitas sewa')
+                ->withInput();
+        }
+
+        if ($request->stok === null || $request->stok === '') {
+            return redirect()->back()
+                ->with('error', 'Stok wajib diisi untuk fasilitas sewa')
+                ->withInput();
+        }
+    }
+
+    // Jika tipe berubah dari paket menjadi sewa/informasi,
+    // hapus hubungan fasilitas dengan paket wisata.
+    if (
+        $data->tipe_fasilitas === 'paket' &&
+        $request->tipe_fasilitas !== 'paket'
+    ) {
+        $data->paketFasilitas()->delete();
+    }
+
+    // Ganti gambar jika ada gambar baru
+    if ($request->hasFile('gambar')) {
+        if ($data->gambar) {
+            Storage::disk('public')->delete($data->gambar);
+        }
+
+        $validated['gambar'] = $request->file('gambar')
+            ->store('fasilitas', 'public');
+    }
+
+    $data->update($validated);
+
+    return redirect()->back()
+        ->with('success', 'Fasilitas berhasil diupdate');
+}
+
+
     public function destroy($id)
     {
         $data = Fasilitas::find($id);
 
         if (!$data) {
-            // return response()->json([
-            //     'message' => 'Data tidak ditemukan'
-            // ], 404);
-
-            return redirect()->back()->with('error', 'Data tidak ditemukan');
+            return redirect()->back()
+                ->with('error', 'Data tidak ditemukan');
         }
 
-        // hapus gambar
+        // Hapus hubungan dengan paket wisata
+        $data->paketFasilitas()->delete();
+
+        // Hapus gambar
         if ($data->gambar) {
-
-            Storage::disk('public')
-                    ->delete($data->gambar);
+            Storage::disk('public')->delete($data->gambar);
         }
 
+        // Hapus fasilitas
         $data->delete();
 
-        // return response()->json([
-        //     'message' => 'Fasilitas berhasil dihapus'
-        // ], 200);
-
-        return redirect()->back()->with('success', 'Fasilitas berhasil dihapus');
+        return redirect()->back()
+            ->with('success', 'Fasilitas berhasil dihapus');
     }
 
         public function indexPublic()
