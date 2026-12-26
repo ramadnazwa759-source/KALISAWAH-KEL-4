@@ -192,12 +192,14 @@ class ProfilWisataController extends Controller
         return redirect()->back();
     }
 
+
     public function showKategori($slug)
     {
         $kategori = \App\Models\KategoriPaket::where('slug', $slug)->firstOrFail();
 
         $pakets = \App\Models\PaketWisata::with('fasilitas')
             ->where('kategori_paket_id', $kategori->id)
+            ->where('status', 'Aktif')
             ->get();
 
         return view(
@@ -205,5 +207,6 @@ class ProfilWisataController extends Controller
             compact('kategori', 'pakets')
         );
     }
+
 
 }
